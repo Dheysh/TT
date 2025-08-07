@@ -1,0 +1,156 @@
+/* style.css
+   Simple, accessible 3D flip card using only HTML + CSS
+   - Flip on hover and on keyboard focus (:focus-within)
+   - Uses transform: rotateY(180deg), transition: 0.6s ease,
+     transform-style: preserve-3d, perspective, backface-visibility: hidden
+*/
+
+/* ---------- Base ---------- */
+:root{
+  --bg: #f6f8fb;
+  --card-w: 400px;
+  --card-h: 360px;
+  --radius: 14px;
+  --accent: #7f8cff;
+  --shadow: 0 12px 30px rgba(20,30,60,0.12);
+  --transition: 0.6s ease;
+  --font: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+* { box-sizing: border-box; }
+html,body { height:100%; margin:0; background:var(--bg); font-family: var(--font); color:#19232b; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+
+.page{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:28px;
+  padding:40px 20px;
+}
+
+/* Header */
+.page-header { text-align:center; }
+.page-header h1 { margin:0 0 6px; font-weight:600; }
+.page-header p { margin:0; color:#51606b; }
+
+/* ---------- Flip Card Container (creates perspective) ---------- */
+.flip-card{
+  width: var(--card-w);
+  height: var(--card-h);
+  perspective: 1200px; /* depth for 3D effect */
+  outline: none; /* focus ring handled on inner element for accessibility */
+}
+
+/* Inner wrapper — the element that actually rotates */
+.flip-card-inner{
+  position: relative;
+  width:100%;
+  height:100%;
+  transform-style: preserve-3d; /* keep children in 3D space */
+  transition: transform var(--transition);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Flip on hover OR when child receives focus (keyboard accessibility) */
+.flip-card:hover .flip-card-inner,
+.flip-card:focus-within .flip-card-inner{
+  transform: rotateY(180deg); /* core flip transform */
+}
+
+/* ---------- Faces (front & back) ---------- */
+.card-face{
+  position: absolute;
+  inset: 0; /* top:0; right:0; bottom:0; left:0; */
+  border-radius: inherit;
+  backface-visibility: hidden; /* hide the reverse side when rotated */
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+}
+
+/* FRONT face styling */
+.card-front{
+  background: linear-gradient(180deg, #ffffff 0%, rgba(127,140,255,0.06) 100%);
+  z-index: 2;
+}
+
+/* Image on front */
+.card-image{
+  width:100%;
+  height: 60%;
+  object-fit: cover;
+  display:block;
+}
+
+/* Front content */
+.card-content{
+  padding:16px 18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:6px;
+}
+.card-title{
+  margin:0;
+  font-size:1.1rem;
+}
+.card-tagline{
+  margin:0;
+  color:#5f6b75;
+  font-size:0.95rem;
+}
+
+/* BACK face styling */
+/* Rotate 180deg so when inner wrapper rotates the back faces forward */
+.card-back{
+  background: linear-gradient(180deg, rgba(127,140,255,0.12), #ffffff);
+  transform: rotateY(180deg);
+  padding:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Back content layout */
+.card-back-content{
+  text-align:left;
+}
+.card-desc{ margin:8px 0 16px; color:#33414a; line-height:1.45; }
+
+/* CTA button */
+.cta{
+  display:inline-block;
+  padding:10px 14px;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  font-weight:600;
+  border-radius:10px;
+  box-shadow: 0 8px 18px rgba(127,140,255,0.16);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.cta:hover,
+.cta:focus{
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(127,140,255,0.18);
+}
+
+/* ---------- Focus styles for accessibility ---------- */
+/* When the flip-card is focused (tabbed), show a visible ring on the whole card */
+.flip-card:focus {
+  outline: none;
+}
+.flip-card:focus .flip-card-inner{
+  box-shadow: 0 14px 40px rgba(20,30,60,0.18), 0 0 0 6px rgba(127,140,255,0.08);
+}
+
+/* Responsive adjustments */
+@media (max-width:420px){
+  :root{ --card-w: 320px; --card-h: 320px; }
+  .card-title{ font-size:1rem; }
+}

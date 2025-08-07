@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>3D Flip Card — HTML & CSS</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>Interactive 3D Flip Card</h1>
+      <p>Hover or focus the card to flip and reveal more information.</p>
+    </header>
+
+    <!-- Flip card (semantic article) -->
+    <!-- tabindex allows keyboard users to focus the card and flip via :focus-within -->
+    <article class="flip-card" tabindex="0" aria-label="Project card. Press Enter or hover to reveal more.">
+      <div class="flip-card-inner">
+        <!-- FRONT FACE -->
+        <section class="card-face card-front" aria-hidden="false">
+          <img class="card-image" src="https://via.placeholder.com/400x260/7f8cff/ffffff?text=Project+Preview" alt="Project preview image">
+          <div class="card-content">
+            <h3 class="card-title">Awesome Project</h3>
+            <p class="card-tagline">Clean UI • Smooth interactions • Modern design</p>
+          </div>
+        </section>
+
+        <!-- BACK FACE -->
+        <section class="card-face card-back" aria-hidden="true">
+          <div class="card-back-content">
+            <h3 class="card-title">About This Project</h3>
+            <p class="card-desc">A short description explaining the project's goals, technologies used, and key outcomes. It’s concise and action-oriented.</p>
+            <a class="cta" href="#" role="button">Learn More</a>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <footer class="page-footer">
+      <small>Pure CSS 3D transform demo — rotateY + transition + preserve-3d</small>
+    </footer>
+  </main>
+</body>
+</html>
